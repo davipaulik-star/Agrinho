@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroSapiens 2026 | Painel de Inteligência</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="accessibility-hub" role="complementary" aria-label="Ferramentas de Acessibilidade">
+        <button onclick="ajustarFonte('aumentar')" aria-label="Aumentar texto"><i class="fas fa-text-height"></i> +</button>
+        <button onclick="ajustarFonte('diminuir')" aria-label="Diminuir texto"><i class="fas fa-text-height"></i> -</button>
+        <button onclick="alternarContraste()" aria-label="Modo Alto Contraste"><i class="fas fa-eye"></i></button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="brand">
+                <i class="fas fa-seedling active-icon"></i>
+                <h1>AGRO<span>SAPIENS</span></h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#diagnostico"><i class="fas fa-sliders-h"></i> Diagnóstico</a>
+                <a href="#central-conhecimento"><i class="fas fa-book-open"></i> Conhecimento</a>
+                <a href="#creditos"><i class="fas fa-graduation-cap"></i> Autoria</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <section class="hero-tech">
+            <div class="hero-overlay"></div>
+            <div class="hero-text-box">
+                <span class="tag-ano">Tecnologia & Sustentabilidade • 2026</span>
+                <h2>Equilíbrio Baseado em Dados</h2>
+                <p>Transformando dados do campo em decisões sustentáveis para proteger o meio ambiente e potencializar a produção agrícola regional.</p>
+            </div>
+        </section>
+
+        <section id="diagnostico" class="interactive-section">
+            <div class="section-header">
+                <h2><i class="fas fa-calculator"></i> Diagnóstico Agroambiental Automatizado</h2>
+                <p>Configure os parâmetros atuais da sua propriedade para receber uma análise de eficiência e impacto ecológico instantânea.</p>
+            </div>
+
+            <div class="grid-diagnostico">
+                <form class="form-inputs" onsubmit="event.preventDefault(); analisarPropriedade();">
+                    <div class="input-card">
+                        <label for="tipo-cultura"><i class="fas fa-shuttle-space"></i> Sistema de Cultivo</label>
+                        <select id="tipo-cultura">
+                            <option value="monocultura">Monocultura Tradicional (Sucedida)</option>
+                            <option value="rotacao">Rotação de Culturas (Grãos/Leguminosas)</option>
+                            <option value="s先进">Sistema Integração Lavoura-Pecuária-Floresta (ILPF)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="tipo-irrigacao"><i class="fas fa-faucet-drip"></i> Sistema de Irrigação</label>
+                        <select id="tipo-irrigacao">
+                            <option value="inundacao">Aspersão Convencional / Inundação</option>
+                            <option value="gotejamento">Gotejamento Automatizado / Microaspersão</option>
+                            <option value="inteligente">Irrigação com Sensores de Umidade de Solo</option>
+                        </select>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="manejo-solo"><i class="fas fa-mountain"></i> Manejo e Nutrição do Solo</label>
+                        <select id="manejo-solo">
+                            <option value="quimico">Uso Exclusivo de Fertilizantes Químicos NPK</option>
+                            <option value="misto">Manejo Integrado (Químico + Bioinsumos)</option>
+                            <option value="regenerativo">Adubação Verde e Defensivos Biológicos</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-analise"><i class="fas fa-chart-pie"></i> Processar Relatório Técnico</button>
+                </form>
+
+                <div class="report-display" id="painel-resposta">
+                    <div class="empty-state">
+                        <i class="fas fa-chart-bar graphic-pulse"></i>
+                        <h3>Aguardando Parâmetros</h3>
+                        <p>Altere as opções ao lado e clique em processar para gerar os indicadores e o plano de ação.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="central-conhecimento" class="info-hub-section">
+            <div class="section-header">
+                <h2><i class="fas fa-database"></i> Vetores de Desenvolvimento Sustentável</h2>
+                <p>Dados técnicos fundamentais para o equilíbrio produtivo no ecossistema paranaense.</p>
+            </div>
+
+            <div class="tech-cards-grid">
+                <article class="tech-info-card">
+                    <div class="card-icon-frame"><i class="fas fa-droplet"></i></div>
+                    <h3>Pegada Hídrica Eficiente</h3>
+                    <p>A agricultura de precisão reduz o consumo de água do lençol freático em até 40%, mantendo a condutividade elétrica ideal das raízes.</p>
+                </article>
+
+                <article class="tech-info-card">
+                    <div class="card-icon-frame"><i class="fas fa-bacteria"></i></div>
+                    <h3>Revolução dos Bioinsumos</h3>
+                    <p>Bactérias fixadoras de nitrogênio eliminam a dependência de insumos fósseis importados, regenerando a microbiota da terra.</p>
+                </article>
+
+                <article class="tech-info-card">
+                    <div class="card-icon-frame"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Sequestro de Carbono Ativo</h3>
+                    <p>Propriedades que adotam o ILPF conseguem neutralizar as emissões de gases estufa de toda a sua cadeia de maquinários agrícolas.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer id="creditos" class="premium-footer">
+        <div class="footer-grid">
+            <div class="footer-branding">
+                <h3>AGRO<span>SAPIENS</span></h3>
+                <p>Solução Front-End focada em Cidadania, Inovação e Sustentabilidade Rural.</p>
+            </div>
+            <div class="footer-author">
+                <h4>Desenvolvedor Líder</h4>
+                <p class="author-name">Davi Paulik</p>
+                <h4>Instituição de Ensino</h4>
+                <p class="school-title">Colégio Estadual Do Campo Irmã Ambrosia</p>
+            </div>
+            <div class="footer-contest">
+                <div class="badge-agrinho">
+                    <i class="fas fa-award"></i>
+                    <span>Concurso Agrinho 2026</span>
+                </div>
+                <p class="category-tag">Categoria: Desenvolvimento Front-End (Alura)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 • Projetado para excelência em impacto social e ambiental.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
